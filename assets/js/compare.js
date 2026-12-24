@@ -54,13 +54,13 @@
     if (/product-compare\.html$/.test(location.pathname)) return;
     var l = read();
     if (!trayEl) { trayEl = document.createElement("div"); trayEl.className = "cmp-tray"; trayEl.setAttribute("role", "region"); trayEl.setAttribute("aria-label", "مقایسه‌ی محصولات"); document.body.appendChild(trayEl); }
-    trayEl.classList.toggle("is-open", l.length > 0);
+    trayEl.classList.toggle("is-open", l.length > 0); document.body.classList.toggle("cmp-open", l.length > 0);
+    var slots = ""; for (var k = l.length; k < MAX; k++) slots += '<span class="cmp-slot" aria-hidden="true">+</span>';
     trayEl.innerHTML = '<div class="cmp-thumbs">' + l.map(function (id) { var p = BY[id];
-      return '<span class="cmp-thumb"><img src="assets/images/' + p.img + '" alt="' + p.name.replace(/"/g, "") + '"><button type="button" data-cmp-rm="' + id + '" aria-label="حذف">×</button></span>'; }).join("") + "</div>" +
-      '<div class="cmp-info">' + faNum(l.length) + " از " + faNum(MAX) + " محصول</div>" +
-      '<button type="button" class="cmp-clear" data-cmp-clear>پاک کردن</button>' +
-      '<a class="cmp-go' + (l.length < 2 ? " is-disabled" : "") + '" href="product-compare.html"' + (l.length < 2 ? ' aria-disabled="true"' : "") + ">مقایسه کن</a>";
-    if (l.length === 1) trayEl.querySelector(".cmp-info").textContent += " · حداقل ۲ محصول انتخاب کنید";
+      return '<span class="cmp-thumb" title="' + p.name.replace(/"/g, "") + '"><img src="assets/images/' + p.img + '" alt="' + p.name.replace(/"/g, "") + '"><button type="button" data-cmp-rm="' + id + '" aria-label="حذف ' + p.name.replace(/"/g, "") + '">×</button></span>'; }).join("") + slots + "</div>" +
+      '<div class="cmp-info"><b>' + faNum(l.length) + " از " + faNum(MAX) + "</b><span>" + (l.length < 2 ? "حداقل ۲ محصول انتخاب کنید" : "آماده‌ی مقایسه") + "</span></div>" +
+      '<button type="button" class="cmp-clear" data-cmp-clear aria-label="پاک کردن همه"><i class="fa fa-trash-o"></i><span>پاک کردن</span></button>' +
+      '<a class="cmp-go' + (l.length < 2 ? " is-disabled" : "") + '" href="product-compare.html"' + (l.length < 2 ? ' aria-disabled="true"' : "") + ">مقایسه<span class=\"cmp-n\">" + faNum(l.length) + "</span></a>";
   }
   document.addEventListener("click", function (e) {
     var r = e.target.closest("[data-cmp-rm]"); if (r) { remove(Number(r.getAttribute("data-cmp-rm"))); return; }

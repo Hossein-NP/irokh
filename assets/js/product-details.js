@@ -32,7 +32,7 @@
   var rating = 0;
 
   root.innerHTML =
-    '<div class="row product-details"><div class="col-lg-6"><div class="product-details-thumb"><img src="' + mainImg + '" width="570" height="693" alt="' + esc(p.name) + '">' + (p.isNew ? '<span class="flag-new">جدید</span>' : "") + (off ? '<span class="pd-off">' + faNum(off) + "٪ تخفیف</span>" : "") + "</div></div>" +
+    '<div class="row product-details"><div class="col-lg-6"><div class="product-details-thumb"><img src="' + mainImg + '" width="570" height="693" alt="' + esc(p.name) + '">' + ((p.isNew || off) ? '<div class="pd-flags">' + (p.isNew ? '<span class="pd-tag pd-tag-new">جدید</span>' : "") + (off ? '<span class="pd-tag pd-tag-off">' + faNum(off) + "٪ تخفیف</span>" : "") + "</div>" : "") + "</div></div>" +
     '<div class="col-lg-6"><div class="product-details-content"><h5 class="product-details-collection">' + esc(p.brand) + " · " + esc(p.category) + "</h5>" +
     '<h1 class="product-details-title">' + esc(p.name) + "</h1>" +
     '<div class="product-details-review"><div class="product-review-icon">' + stars(p.rating) + '</div><button type="button" class="product-review-show" id="pd-goto-reviews"><span id="pd-rc">' + faNum(p.reviews) + "</span> نظر</button></div>" +
