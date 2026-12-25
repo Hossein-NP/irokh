@@ -663,3 +663,10 @@ body.cmp-open .scroll-to-top{bottom:96px}
   .to-model{flex:none;width:74px}.to-model span{font-size:10px}
   .to-chips{flex-wrap:nowrap;overflow-x:auto}.to-chips button{flex:none}
 }
+
+/* ---- home: banners as a swipe row on phones ---- */
+@media(max-width:767px){
+  .product-banner-item{display:block}
+  section > .container > .row:has(.product-banner-item){flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  section > .container > .row:has(.product-banner-item) > [class*="col-"]{flex:0 0 72%;max-width:72%;scroll-snap-align:center;padding:0}
+}
